@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M Tech</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background */
+        .bg-animated {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        
+        .bg-animated::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        /* Floating orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 15s ease-in-out infinite;
+        }
+        
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #00d4ff, transparent);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #7b2ff7, transparent);
+            bottom: 20%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+        
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #ff006e, transparent);
+            top: 50%;
+            right: 30%;
+            animation-delay: 10s;
+        }
+        
+        /* Ultra minimal navbar */
+        .nav-minimal {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 0;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-minimal.scrolled {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 15px 0;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .nav-link-minimal {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link-minimal::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link-minimal:hover {
+            color: #fff;
+        }
+        
+        .nav-link-minimal:hover::before {
+            width: 100%;
+        }
+        
+        /* Hero fullscreen */
+        .hero-full {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            animation: fadeInScale 1.2s ease;
+        }
+        
+        .hero-title {
+            font-size: 6rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7, #ff006e);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 5s ease infinite;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        /* Minimal button */
+        .btn-minimal {
+            padding: 15px 50px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-minimal::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s ease, height 0.5s ease;
+            z-index: -1;
+        }
+        
+        .btn-minimal:hover {
+            color: #fff;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+        }
+        
+        .btn-minimal:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Section spacing */
+        .section-space {
+            padding: 120px 0;
+            position: relative;
+        }
+        
+        /* Minimal heading */
+        .heading-minimal {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 80px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .heading-minimal::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+        }
+        
+        /* Minimal card with hover */
+        .card-minimal {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 50px 35px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-minimal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .card-minimal:hover::before {
+            left: 100%;
+        }
+        
+        .card-minimal:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 212, 255, 0.3);
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 212, 255, 0.2);
+        }
+        
+        .icon-minimal {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(123, 47, 247, 0.1));
+            border-radius: 20px;
+            color: #00d4ff;
+            transition: all 0.3s ease;
+        }
+        
+        .card-minimal:hover .icon-minimal {
+            transform: rotateY(360deg) scale(1.1);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(123, 47, 247, 0.2));
+        }
+        
+        .card-minimal h4 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .card-minimal p {
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+        
+        /* About section */
+        .about-img-wrap {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+        }
+        
+        .about-img-wrap::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(123, 47, 247, 0.2));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+        
+        .about-img-wrap:hover::before {
+            opacity: 1;
+        }
+        
+        .about-img-wrap img {
+            transition: transform 0.5s ease;
+        }
+        
+        .about-img-wrap:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-text h3 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        
+        .about-text p {
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 2;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+        
+        /* Form minimal */
+        .form-minimal {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 60px;
+        }
+        
+        .form-control-minimal {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 15px 0;
+            border-radius: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control-minimal:focus {
+            background: transparent;
+            border-bottom-color: #00d4ff;
+            box-shadow: 0 3px 10px rgba(0, 212, 255, 0.2);
+            color: #fff;
+        }
+        
+        .form-control-minimal::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .form-label-minimal {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        /* Footer minimal */
+        .footer-minimal {
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 100px;
+        }
+        
+        .footer-minimal h4 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+        
+        .footer-minimal p {
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 30px;
+        }
+        
+        .social-minimal {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            margin: 0 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.2rem;
+            transition: all 0.4s ease;
+        }
+        
+        .social-minimal:hover {
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            border-color: transparent;
+            color: #fff;
+            transform: translateY(-5px) rotate(360deg);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+        
+        .scroll-indicator::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #00d4ff;
+            border-radius: 50%;
+            animation: scrollDot 2s infinite;
+        }
+        
+        /* Animations */
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -30px); }
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes scrollDot {
+            0% { top: 10px; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 30px; opacity: 0; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            .heading-minimal { font-size: 2.5rem; }
+            .form-minimal { padding: 30px; }
+            .nav-link-minimal { margin: 10px; }
+        }
+        
+        /* Stats section */
+        .stats-box {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        
+        .stats-box:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 212, 255, 0.3);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+        
+        .stats-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .stats-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Features section */
+        .feature-box {
+            display: flex;
+            align-items: start;
+            gap: 25px;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-box:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 212, 255, 0.2);
+            transform: translateX(10px);
+        }
+        
+        .feature-icon-box {
+            min-width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(123, 47, 247, 0.1));
+            border-radius: 15px;
+            font-size: 1.8rem;
+            color: #00d4ff;
+        }
+        
+        .feature-text h5 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .feature-text p {
+            color: rgba(255, 255, 255, 0.5);
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        /* Testimonial card */
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            height: 100%;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 5rem;
+            color: rgba(0, 212, 255, 0.2);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 212, 255, 0.3);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(123, 47, 247, 0.2);
+        }
+        
+        .testimonial-text {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+        }
+        
+        .author-info h6 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .author-info span {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+        }
+        
+        /* Gallery section */
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 300px;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.7), rgba(123, 47, 247, 0.7));
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.4s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay i {
+            font-size: 3rem;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Animated background -->
+    <div class="bg-animated">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    
+    <!-- Minimal navbar -->
+    <nav class="nav-minimal" id="navbar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="#" class="brand">M TECH</a>
+                <div class="d-none d-md-flex">
+                    <a href="#home" class="nav-link-minimal">Home</a>
+                    <a href="#about" class="nav-link-minimal">About</a>
+                    <a href="#courses" class="nav-link-minimal">Courses</a>
+                    <a href="#features" class="nav-link-minimal">Features</a>
+                    <a href="#stats" class="nav-link-minimal">Stats</a>
+                    <a href="#testimonials" class="nav-link-minimal">Reviews</a>
+                    <a href="#contact" class="nav-link-minimal">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero fullscreen -->
+    <section id="home" class="hero-full">
+        <div class="hero-content">
+            <h1 class="hero-title">M TECH</h1>
+            <p class="hero-subtitle">Innovate • Transform • Excel</p>
+            <a href="#courses" class="btn-minimal">Explore Courses</a>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+    
+    <!-- About section -->
+    <section id="about" class="section-space">
+        <div class="container">
+            <h2 class="heading-minimal">About Us</h2>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="about-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=700" 
+                             alt="College" class="img-fluid rounded">
+                    </div>
+                </div>
+                <div class="col-lg-6 about-text" data-aos="fade-left">
+                    <h3>Pioneering Tech Education</h3>
+                    <p>M Tech stands at the forefront of technology education, nurturing innovative minds and shaping the future of digital excellence.</p>
+                    <p>Our commitment to cutting-edge learning, world-class faculty, and industry collaboration creates an unparalleled environment for growth and success.</p>
+                    <a href="#" class="btn-minimal mt-3">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Courses section -->
+    <section id="courses" class="section-space">
+        <div class="container">
+            <h2 class="heading-minimal">Our Programs</h2>
+            <div class="row g-4">
+                
+                <!-- Course 1 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="card-minimal">
+                        <div class="icon-minimal">
+                            <i class="bi bi-code-slash"></i>
+                        </div>
+                        <h4>Computer Science</h4>
+                        <p>Master algorithms, software engineering, and full-stack development with cutting-edge technologies.</p>
+                    </div>
+                </div>
+                
+                <!-- Course 2 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-minimal">
+                        <div class="icon-minimal">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <h4>Artificial Intelligence</h4>
+                        <p>Explore neural networks, deep learning, and intelligent systems shaping tomorrow.</p>
+                    </div>
+                </div>
+                
+                <!-- Course 3 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-minimal">
+                        <div class="icon-minimal">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+                        <h4>Cyber Security</h4>
+                        <p>Defend digital infrastructure with advanced security protocols and ethical hacking.</p>
+                    </div>
+                </div>
+                
+                <!-- Course 4 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="card-minimal">
+                        <div class="icon-minimal">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <h4>Mobile Development</h4>
+                        <p>Build innovative mobile experiences for iOS and Android platforms worldwide.</p>
+                    </div>
+                </div>
+                
+                <!-- Course 5 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-minimal">
+                        <div class="icon-minimal">
+                            <i class="bi bi-cloud"></i>
+                        </div>
+                        <h4>Cloud Computing</h4>
+                        <p>Architect scalable solutions with AWS, Azure, and modern cloud infrastructure.</p>
+                    </div>
+                </div>
+                
+                <!-- Course 6 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-minimal">
+                        <div class="icon-minimal">
+                            <i class="bi bi-bar-chart"></i>
+                        </div>
+                        <h4>Data Science</h4>
+                        <p>Transform data into insights with machine learning and predictive analytics.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features section -->
+    <section id="features" class="section-space">
+        <div class="container">
+            <h2 class="heading-minimal">Why Choose Us</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="feature-box">
+                        <div class="feature-icon-box">
+                            <i class="bi bi-mortarboard"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h5>Expert Faculty</h5>
+                            <p>Learn from industry professionals with years of real-world experience and academic excellence.</p>
+                        </div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon-box">
+                            <i class="bi bi-laptop"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h5>Modern Labs</h5>
+                            <p>Access state-of-the-art facilities equipped with the latest technology and software.</p>
+                        </div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon-box">
+                            <i class="bi bi-trophy"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h5>Industry Projects</h5>
+                            <p>Work on real-world projects with leading tech companies and startups.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="feature-box">
+                        <div class="feature-icon-box">
+                            <i class="bi bi-briefcase"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h5>Career Support</h5>
+                            <p>Dedicated placement assistance with partnerships across top tech companies worldwide.</p>
+                        </div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon-box">
+                            <i class="bi bi-globe"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h5>Global Network</h5>
+                            <p>Join a diverse community of students and alumni from around the world.</p>
+                        </div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon-box">
+                            <i class="bi bi-award"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h5>Certifications</h5>
+                            <p>Earn industry-recognized certifications alongside your degree program.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats section -->
+    <section id="stats" class="section-space">
+        <div class="container">
+            <h2 class="heading-minimal">Our Impact</h2>
+            <div class="row g-4">
+                <div class="col-md-3 col-6">
+                    <div class="stats-box">
+                        <div class="stats-number">5000+</div>
+                        <div class="stats-label">Students</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stats-box">
+                        <div class="stats-number">95%</div>
+                        <div class="stats-label">Placement</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stats-box">
+                        <div class="stats-number">200+</div>
+                        <div class="stats-label">Faculty</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stats-box">
+                        <div class="stats-number">50+</div>
+                        <div class="stats-label">Partners</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials section -->
+    <section id="testimonials" class="section-space">
+        <div class="container">
+            <h2 class="heading-minimal">Student Reviews</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">M Tech transformed my career. The hands-on approach and industry exposure gave me the confidence to excel in the tech world.</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/150?img=12" alt="Student" class="author-img">
+                            <div class="author-info">
+                                <h6>Sarah Johnson</h6>
+                                <span>CS Graduate 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">The faculty here are exceptional. They don't just teach—they mentor and guide you towards achieving your dreams.</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/150?img=33" alt="Student" class="author-img">
+                            <div class="author-info">
+                                <h6>Rahul Sharma</h6>
+                                <span>AI Student 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">Best decision of my life! The learning environment, facilities, and opportunities are unmatched anywhere else.</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/150?img=27" alt="Student" class="author-img">
+                            <div class="author-info">
+                                <h6>Emily Chen</h6>
+                                <span>Data Science 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery section -->
+    <section class="section-space">
+        <div class="container">
+            <h2 class="heading-minimal">Campus Life</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500" alt="Campus">
+                        <div class="gallery-overlay">
+                            <i class="bi bi-zoom-in"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=500" alt="Students">
+                        <div class="gallery-overlay">
+                            <i class="bi bi-zoom-in"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500" alt="Classroom">
+                        <div class="gallery-overlay">
+                            <i class="bi bi-zoom-in"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact section -->
+    <section id="contact" class="section-space">
+        <div class="container">
+            <h2 class="heading-minimal">Connect With Us</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="form-minimal">
+                        <div class="mb-4">
+                            <label class="form-label-minimal">Name</label>
+                            <input type="text" class="form-control form-control-minimal" placeholder="Enter your name">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label-minimal">Email</label>
+                            <input type="email" class="form-control form-control-minimal" placeholder="your@email.com">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label-minimal">Message</label>
+                            <textarea class="form-control form-control-minimal" rows="4" placeholder="Your message..."></textarea>
+                        </div>
+                        <button class="btn-minimal w-100">Send Message</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer-minimal">
+        <div class="container">
+            <h4>M TECH</h4>
+            <p>Empowering Tomorrow's Innovators</p>
+            
+            <div class="mb-4">
+                <a href="#" class="social-minimal"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="social-minimal"><i class="bi bi-twitter"></i></a>
+                <a href="#" class="social-minimal"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="social-minimal"><i class="bi bi-linkedin"></i></a>
+            </div>
+            
+            <p style="font-size: 0.85rem;">&copy; 2025 Mahfujual Alom All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // Scroll indicator
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            document.querySelector('#about').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+    
+</body>
+</html>
